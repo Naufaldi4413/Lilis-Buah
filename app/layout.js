@@ -2,6 +2,7 @@ import './globals.css';
 import { currentUser, isAdmin } from '@/lib/auth';
 import SiteHeader from '@/components/SiteHeader';
 import CartToast from '@/components/CartToast';
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#2E7D32' };
 export const metadata = { title: 'Lilis Buah', description: 'Toko buah segar Lilis Buah' };
 export default async function Layout({ children }) {
   const u = await currentUser();

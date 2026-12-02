@@ -432,3 +432,123 @@ body:has(.strukpage)>footer{display:none}
 .otpq-act,.otpq-code{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .otpq-digits{font:800 1.6rem/1 'Courier New',monospace;letter-spacing:.2em;background:var(--leaf);color:var(--green-d);padding:8px 14px;border-radius:12px}
 .otpq-wa{background:#25D366;color:#073b1a;font-weight:800;padding:9px 14px;border-radius:999px;text-decoration:none}
+
+/* ================= RESPONSIF (tablet & HP) ================= */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img{max-width:100%}
+.line,.dl,.ohead h2,.rek b,.promo,.pname h3,.ak-o1 b{overflow-wrap:anywhere}
+.nbreak{display:none}
+.nl{min-width:0}
+@media(pointer:coarse){
+  button,.btn,nav a,.chips a,.adm-nav a{min-height:44px}
+  .adm-content td button,.adm-content td .btn{min-height:38px}
+  .stars button{min-height:0}
+}
+
+/* ---- tablet ---- */
+@media(max-width:900px){
+  main{padding:0 20px}
+  nav{padding:10px 20px}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+  .hero2{gap:22px}
+}
+
+/* ---- HP ---- */
+@media(max-width:720px){
+  /* navbar: baris 1 logo + akun, baris 2 menu ikon */
+  nav{padding:8px 12px 6px;gap:4px 8px;align-items:center}
+  nav .brand{order:1;margin-right:auto}
+  nav .brand .logo,.logo{height:38px;padding:3px 10px;border-radius:10px}
+  nav a.cta{order:2;max-width:58vw;display:inline-flex;align-items:center;gap:4px;padding:8px 14px}
+  nav a.cta .nl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav .nbreak{display:block;order:3;flex:0 0 100%;height:0}
+  nav a.navi:not(.cta){order:4;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:12px;font-size:.72rem;line-height:1.15;text-align:center}
+  nav a.navi:not(.cta) .nl{max-width:100%}
+  main{margin:16px auto 40px;padding:0 14px}
+  h1{margin:.1em 0 .45em}
+
+  /* beranda */
+  .hero2{padding:22px 18px;border-radius:22px;gap:16px}
+  .hero2::after{width:140px;height:140px;right:-50px;top:-50px}
+  .hero2 p{font-size:1rem;margin-bottom:18px}
+  .hero2-img{max-height:220px;border-width:4px}
+  .sechead{flex-direction:column;align-items:stretch;gap:10px}
+  .searchbar{width:100%;min-width:0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 16px;padding:2px 14px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;white-space:nowrap}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pcard{padding:12px;border-radius:14px}
+  .pimg{height:130px;margin-bottom:6px}.pimg img{max-height:130px}
+  .pname h3{font-size:1.02rem}
+  .pprice{font-size:.98rem}
+  .pmeta{flex-wrap:wrap;gap:2px 8px;font-size:.78rem;margin-bottom:10px}
+  .pcard button{padding:10px 8px;font-size:.85rem}
+  .perks,.steps,.how{gap:12px}
+  .how{margin-bottom:12px}
+
+  /* detail produk, kartu, form */
+  .card{padding:16px}
+  .toast{top:auto;bottom:14px;left:12px;right:12px;width:auto}
+
+  /* keranjang: tabel jadi kartu per item */
+  .carttbl{display:block;border:0;background:transparent;overflow:visible}
+  .carttbl tbody{display:grid;gap:10px}
+  .carttbl tr{display:grid;grid-template-columns:96px 1fr auto;grid-template-areas:"n n n" "q p d";gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .carttbl td{padding:0;border:0}
+  .carttbl td:nth-child(1){grid-area:n;font-weight:800}
+  .carttbl td:nth-child(2){grid-area:q}
+  .carttbl td:nth-child(3){grid-area:p;text-align:right;font-weight:700}
+  .carttbl td:nth-child(4){grid-area:d}
+  .otpbox .otprow{flex-wrap:wrap}.otpbox .otprow input{flex:1 1 120px}
+
+  /* cek pesanan */
+  .track li{font-size:.7rem}
+  .track li::before{width:24px;height:24px;margin-bottom:6px}
+  .track li::after{top:11px}
+  .rek b{font-size:1.2rem}
+  .ohead{align-items:flex-start}
+  .order{gap:14px}
+
+  /* masuk / daftar / login admin */
+  .loginbox{margin:20px auto;padding:26px 20px;border-radius:20px}
+  .auth-pane{padding:76px 16px 28px}
+  .auth-back{left:16px;top:18px}
+  .auth-card h1{font-size:1.8rem}
+
+  /* akun & struk */
+  .ak-hero{border-radius:22px}
+  .ak-ava{width:60px;height:60px;font-size:1.7rem}
+  .strukpage{padding-bottom:20px}
+  .rc-bar button,.rc-bar a{flex:1 1 auto;text-align:center}
+
+  /* footer */
+  footer{padding:32px 16px 18px}
+  .foot{gap:22px}.foot .logo-foot{height:60px}
+
+  /* admin */
+  .adm-side{width:min(280px,85vw)}
+  .adm-top{gap:8px}.adm-title{font-size:1.1rem}
+  .adm-content{padding:12px}
+  .st-grid,.todo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .st-card{padding:14px}.st-ico{width:40px;height:40px}.st-val{font-size:1.35rem;margin:10px 0 2px}.st-foot{font-size:.8rem;flex-wrap:wrap}
+  .todo-i{padding:12px;gap:10px}.todo-i b{font-size:1.15rem}.todo-i small{font-size:.78rem}.todo-ic{width:34px;height:34px}
+  .panel{padding:16px;border-radius:14px}.panel-h h3{font-size:1.1rem}
+  .panel .tbl{margin:0 -4px}.panel .tbl table{min-width:900px}
+  .otpq-act,.otpq-code{width:100%}.otpq-act button,.otpq-code button,.otpq-wa{flex:1 1 auto;text-align:center}
+  .otpq-digits{font-size:1.35rem}
+  .adm-content h2{font-size:1.15rem}
+}
+
+/* ---- HP kecil (<= 360px) ---- */
+@media(max-width:360px){
+  nav a.navi:not(.cta){font-size:.66rem}
+  .pgrid{grid-template-columns:1fr}
+  .pimg{height:170px}.pimg img{max-height:170px}
+  .st-grid,.todo{grid-template-columns:1fr}
+  .carttbl tr{grid-template-columns:84px 1fr auto}
+}
+
+/* layar sentuh: tanpa efek angkat saat hover */
+@media(hover:none){.fruit:hover,.ak-order:hover{transform:none}}

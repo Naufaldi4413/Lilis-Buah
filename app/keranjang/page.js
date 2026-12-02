@@ -57,7 +57,7 @@ export default function Cart() {
   };
   if (!cart.length) return <div className="nofoot"><p>Keranjang kosong.</p></div>;
   return (<div className="nofoot"><h1>Keranjang & Checkout</h1>
-    <table><tbody>{cart.map((c, i) => (<tr key={c.id}><td>{c.name}</td>
+    <table className="carttbl"><tbody>{cart.map((c, i) => (<tr key={c.id}><td>{c.name}</td>
       <td><input type="number" min="1" max="50" value={c.qty} onChange={(e) => save(cart.map((x, j) => j === i ? { ...x, qty: clampQty(e.target.value) } : x))} /></td>
       <td>Rp {(c.price * c.qty).toLocaleString('id-ID')}</td><td><button onClick={() => save(cart.filter((_, j) => j !== i))}>Hapus</button></td></tr>))}</tbody></table>
     <h3>Subtotal: Rp {total.toLocaleString('id-ID')}</h3>

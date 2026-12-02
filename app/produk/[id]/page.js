@@ -9,7 +9,7 @@ export default async function Detail({ params }) {
   const p = await db.product.findUnique({ where: { id: +params.id }, include: { reviews: { where: { hidden: false }, orderBy: { createdAt: 'desc' } } } });
   if (!p || p.archived) notFound();
   return (<><p><a href="/"><Icon name="arrowL" size={16} /> Kembali ke katalog</a></p>
-    <div className="card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 28 }}>
+    <div className="card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 28 }}>
       <div style={{ background: tint(p.id), borderRadius: 16, minHeight: 300, display: 'grid', placeItems: 'center', overflow: 'hidden' }}>
         {p.image ? <img src={p.image} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <FruitArt name={p.name} size={220} />}</div>
       <div><h1 style={{ marginTop: 0 }}>{p.name}</h1>

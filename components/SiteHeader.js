@@ -10,11 +10,12 @@ export default function SiteHeader({ userName, isAdmin }) {
       <nav>
         {admin ? <a className="brand" href="/admin" aria-label="Lilis Buah"><img src="/logo.png" alt="Lilis Buah" className="logo" /></a> : (<>
           <a className="brand" href="/" aria-label="Lilis Buah"><img src="/logo.png" alt="Lilis Buah" className="logo" /></a>
-          <a href="/" className="navi"><Icon name="fruit" size={18} />Katalog</a>
-          <a href="/promo" className="navi"><Icon name="tag" size={18} />Promo</a>
-          <a href="/pesanan" className="navi"><Icon name="search" size={18} />Cek Pesanan</a>
-          <a href="/keranjang" className="navi"><Icon name="cart" size={18} />Keranjang</a>
-          {isAdmin ? <a className="cta navi" href="/admin"><Icon name="grid" size={18} />Dashboard</a> : userName ? <a className="cta navi" href="/akun"><Icon name="user" size={18} />{userName}</a> : <a className="cta navi" href="/masuk"><Icon name="user" size={18} />Masuk</a>}
+          <span className="nbreak" aria-hidden="true" />
+          <a href="/" className="navi"><Icon name="fruit" size={18} /><span className="nl">Katalog</span></a>
+          <a href="/promo" className="navi"><Icon name="tag" size={18} /><span className="nl">Promo</span></a>
+          <a href="/pesanan" className="navi"><Icon name="search" size={18} /><span className="nl">Cek Pesanan</span></a>
+          <a href="/keranjang" className="navi"><Icon name="cart" size={18} /><span className="nl">Keranjang</span></a>
+          {isAdmin ? <a className="cta navi" href="/admin"><Icon name="grid" size={18} /><span className="nl">Dashboard</span></a> : userName ? <a className="cta navi" href="/akun"><Icon name="user" size={18} /><span className="nl">{userName}</span></a> : <a className="cta navi" href="/masuk"><Icon name="user" size={18} /><span className="nl">Masuk</span></a>}
         </>)}
       </nav>
     </header>

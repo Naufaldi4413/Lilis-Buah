@@ -37,3 +37,6 @@ Nomor yang sudah meminta kode verifikasi tidak bisa meminta lagi selama 5 menit.
 Metode QRIS kini punya nomor telepon e-wallet (nama e-wallet dan atas nama opsional), diatur di /admin/pembayaran dan tampil di halaman pesanan pelanggan di bawah barcode. Memakai kolom yang sudah ada, jadi tidak perlu db push.
 
 Gambar barcode QRIS bersifat opsional: QRIS tampil di checkout bila ada gambar barcode ATAU nomor e-wallet.
+
+## Tampilan responsif
+Seluruh halaman toko dan admin disesuaikan untuk tablet (<= 900px) dan HP (<= 720px, <= 360px). Di HP: navbar dua baris (logo + akun, lalu menu ikon), katalog 2 kolom dengan kategori yang bisa digeser, keranjang berbentuk kartu per item, notifikasi keranjang di bawah layar, dan dashboard admin 2 kolom dengan tabel yang bisa digeser ke samping. Tombol dibesarkan untuk layar sentuh.
