@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  phone     String   @default("")
+  address   String   @default("")
+  password  String
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  name        String
+  price       Int
+  stock       Int         @default(0)
+  category    String      @default("Buah")
+  description String      @default("")
+  image       String      @default("")
+  archived    Boolean     @default(false)
+  items       OrderItem[]
+  reviews     Review[]
+  logs        StockLog[]
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  code      String      @unique
+  name      String
+  phone     String
+  address   String
+  subtotal  Int         @default(0)
+  discount  Int         @default(0)
+  voucher   String      @default("")
+  total     Int
+  proof     String      @default("")
+  method    String      @default("TRANSFER")
+  status    String      @default("MENUNGGU_PEMBAYARAN")
+  userId    Int?
+  user      User?       @relation(fields: [userId], references: [id])
+  verified  Boolean     @default(false) // nomor HP sudah diverifikasi OTP saat checkout
+  ip        String      @default("")
+  createdAt DateTime    @default(now())
+  receiptAt DateTime?   // waktu admin menerbitkan struk ke akun pelanggan
+  items     OrderItem[]
+  reviews   Review[]
+
+  @@index([phone])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  qty       Int
+  price     Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model Voucher {
+  id      Int     @id @default(autoincrement())
+  code    String  @unique
+  title   String
+  percent Int
+  active  Boolean @default(true)
+  used    Int     @default(0)
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  name      String
+  rating    Int
+  comment   String   @default("")
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+}
+
+model StockLog {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  type      String
+  qty       Int
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id])
+}
+
+model PaymentMethod {
+  id      Int     @id @default(autoincrement())
+  key     String  @unique
+  label   String
+  note    String  @default("")
+  image   String  @default("")
+  bank        String  @default("")
+  accountNo   String  @default("")
+  accountName String  @default("")
+  enabled Boolean @default(true)
+}
+
+// ---- Keamanan ----
+// kode OTP verifikasi nomor HP (disimpan dalam bentuk hash, bukan kode asli)
+model Otp {
+  id        Int      @id @default(autoincrement())
+  phone     String
+  codeHash  String
+  attempts  Int      @default(0)
+  used      Boolean  @default(false)
+  ip        String   @default("")
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
+// penghitung pembatasan laju (rate limit); aman untuk hosting serverless karena disimpan di database
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+}
+
+// daftar blokir nomor HP / alamat IP yang terbukti membuat pesanan fiktif
+model Blocked {
+  id        Int      @id @default(autoincrement())
+  type      String   // PHONE | IP
+  value     String
+  reason    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@unique([type, value])
+}
